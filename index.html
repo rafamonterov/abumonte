@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AbuMonte — Propuesta Comercial 2026</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1a2744;
+      --accent: #2e6be6;
+      --light: #f4f6fb;
+      --muted: #6b7a99;
+      --border: #dde2ef;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--light);
+      color: var(--primary);
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    nav {
+      background: var(--primary);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo {
+      color: var(--white);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    nav .logo span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+    }
+    nav ul a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--white); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #243a6e 100%);
+      color: var(--white);
+      padding: 90px 48px 80px;
+      text-align: center;
+    }
+    .hero .tag {
+      display: inline-block;
+      background: rgba(46,107,230,0.25);
+      color: #8ab4ff;
+      border: 1px solid rgba(46,107,230,0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 span { color: #8ab4ff; }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+    .hero .meta {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+    }
+    .hero .meta strong { color: rgba(255,255,255,0.9); display: block; font-size: 0.95rem; }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 36px;
+      max-width: 600px;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      gap: 20px;
+    }
+    .cards.cols-2 { grid-template-columns: 1fr 1fr; }
+    .cards.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .card .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #eef2fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    thead {
+      background: var(--primary);
+      color: var(--white);
+    }
+    thead th {
+      padding: 14px 20px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+    }
+    tbody tr {
+      border-top: 1px solid var(--border);
+    }
+    tbody tr:hover { background: #f8f9fd; }
+    tbody td {
+      padding: 14px 20px;
+      color: var(--primary);
+      vertical-align: top;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.low { background: #e6f4ea; color: #2e7d32; }
+    .badge.mid { background: #fff3e0; color: #e65100; }
+    .badge.high { background: #fce4ec; color: #c62828; }
+
+    /* TIMELINE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 24px;
+      position: relative;
+      padding-bottom: 32px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: 114px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+      padding-top: 4px;
+    }
+    .tl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 2px var(--accent);
+      position: absolute;
+      left: 108px;
+      top: 6px;
+    }
+    .tl-content {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+    .tl-content h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .tl-content ul {
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .tl-content ul li { margin-bottom: 4px; }
+
+    /* TEAM */
+    .team {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .team-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .team-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .team-info .role { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .team-info p { font-size: 0.85rem; color: var(--muted); }
+
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: linear-gradient(135deg, #eef2fb, #e8edfb);
+      border: 1px solid #c5d0ef;
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-top: 32px;
+    }
+    .highlight h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+    .highlight p { font-size: 0.9rem; color: var(--muted); }
+
+    /* CHARTS */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .chart-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .chart-box h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .chart-box p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .chart-box canvas {
+      max-height: 280px;
+    }
+    .chart-box.full {
+      grid-column: 1 / -1;
+    }
+    @media (max-width: 700px) {
+      .chart-grid { grid-template-columns: 1fr; }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.82rem;
+    }
+    footer strong { color: rgba(255,255,255,0.9); }
+
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 1.9rem; }
+      .cards.cols-2, .cards.cols-3, .team { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Abu<span>Monte</span></div>
+  <ul>
+    <li><a href="#graficas">AI Global</a></li>
+    <li><a href="#propuesta">Propuesta</a></li>
+    <li><a href="#sectores">Sectores</a></li>
+    <li><a href="#soluciones">Soluciones</a></li>
+    <li><a href="#plan">Plan de entrada</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#clientes">Clientes</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">Propuesta Comercial · 2026</div>
+  <h1>Software a medida <span>potenciado con AI</span> para empresas en Chile</h1>
+  <p>Desarrollamos soluciones tecnológicas personalizadas que automatizan procesos, generan inteligencia y crean ventajas competitivas reales.</p>
+  <div class="meta">
+    <div><strong>Oscar Abulias</strong>Socio Comercial</div>
+    <div><strong>Rafael Montero</strong>Socio Técnico</div>
+    <div><strong>Chile</strong>Mercado inicial</div>
+    <div><strong>50–2.000 emp.</strong>Perfil de cliente</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- GRAFICAS AI -->
+  <section id="graficas">
+    <div class="section-label">Contexto global</div>
+    <h2>Adopción de AI y predicción de disrupción por sector</h2>
+    <p class="subtitle">El mercado global de AI crece a ritmo acelerado. Entender en qué sectores impactará primero define dónde hay que estar hoy.</p>
+
+    <div class="chart-grid">
+
+      <div class="chart-box">
+        <h3>Adopción global de AI en empresas</h3>
+        <p>% de empresas que reportan uso activo de AI (2019–2030, proyectado)</p>
+        <canvas id="chartAdopcion"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Inversión global en AI (USD billones)</h3>
+        <p>Crecimiento del mercado de AI empresarial a nivel mundial</p>
+        <canvas id="chartInversion"></canvas>
+      </div>
+
+      <div class="chart-box full">
+        <h3>Predicción de disrupción por sector — horizonte 2026–2030</h3>
+        <p>Nivel de transformación esperado por AI en cada industria, donde 100 = disrupción total del modelo de negocio actual</p>
+        <canvas id="chartSectores"></canvas>
+      </div>
+
+    </div>
+
+    <div class="highlight">
+      <h3>Por qué actuar ahora</h3>
+      <p>La ventana de diferenciación es corta. Los sectores con mayor adopción temprana de AI (legal, educación, salud) estarán saturados de soluciones genéricas en 18–24 meses. Las empresas que ingresen hoy con soluciones a medida construirán relaciones y casos de éxito antes de que el mercado se vuelva competitivo.</p>
+    </div>
+  </section>
+
+  <!-- PROPUESTA DE VALOR -->
+  <section id="propuesta">
+    <div class="section-label">Propuesta de valor</div>
+    <h2>Qué hacemos y por qué importa</h2>
+    <p class="subtitle">Las empresas de tamaño medio en Chile (50 a 2.000 empleados) tienen problemas reales de eficiencia y datos, pero no tienen el tamaño ni el presupuesto de una gran corporación. Ahí está la oportunidad.</p>
+    <div class="cards cols-3">
+      <div class="card">
+        <div class="icon">&#9881;</div>
+        <h3>Proyectos a medida</h3>
+        <p>No vendemos software genérico. Construimos exactamente lo que el cliente necesita, integrado a sus sistemas actuales.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#129302;</div>
+        <h3>AI como ventaja real</h3>
+        <p>Integramos inteligencia artificial de forma práctica: automatización, predicción, procesamiento de documentos y lenguaje natural.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128200;</div>
+        <h3>Impacto medible</h3>
+        <p>Cada proyecto se define con métricas claras: horas ahorradas, procesos automatizados, datos aprovechados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORES -->
+  <section id="sectores">
+    <div class="section-label">Análisis de mercado</div>
+    <h2>Sectores objetivo en Chile</h2>
+    <p class="subtitle">Priorizados por atractivo comercial, dolor real y encaje con las capacidades del equipo.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Sector</th>
+          <th>Perfil de cliente</th>
+          <th>Dolor principal</th>
+          <th>Oportunidad AI</th>
+          <th>Prioridad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Educación superior</strong></td>
+          <td>Universidades privadas e institutos</td>
+          <td>Deserción, gestión admin, atención al alumno</td>
+          <td>Alta — chatbots, predicción, automatización</td>
+          <td><span class="badge low">Primario</span></td>
+        </tr>
+        <tr>
+          <td><strong>Legal</strong></td>
+          <td>Estudios jurídicos medianos</td>
+          <td>Revisión manual de documentos, contratos</td>
+          <td>Alta — extracción, clasificación, resumen</td>
+          <td><span class="badge low">Primario</span></td>
+        </tr>
+        <tr>
+          <td><strong>Construcción</strong></td>
+          <td>Constructoras y oficinas de arquitectura</td>
+          <td>Gestión de obras, proveedores, costos</td>
+          <td>Media — reportes, alertas, presupuestos</td>
+          <td><span class="badge mid">Secundario</span></td>
+        </tr>
+        <tr>
+          <td><strong>Salud</strong></td>
+          <td>Clínicas y centros médicos privados</td>
+          <td>Documentación, agendamiento, seguimiento</td>
+          <td>Media — fichas, triage, análisis</td>
+          <td><span class="badge mid">Secundario</span></td>
+        </tr>
+        <tr>
+          <td><strong>Logística</strong></td>
+          <td>Empresas de transporte y distribución</td>
+          <td>Rutas, seguimiento, reporting operacional</td>
+          <td>Alta — optimización, predicción de demanda</td>
+          <td><span class="badge mid">Secundario</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="highlight">
+      <h3>Por qué empezar en educación superior</h3>
+      <p>Oscar Abulias tiene red de contactos activa en universidades e institutos profesionales. Esto reduce el ciclo de venta, elimina la barrera de acceso inicial y permite conseguir el primer caso de éxito rápido, que luego se puede replicar en el sector.</p>
+    </div>
+  </section>
+
+  <!-- SOLUCIONES -->
+  <section id="soluciones">
+    <div class="section-label">Portafolio inicial</div>
+    <h2>Soluciones para educación superior</h2>
+    <p class="subtitle">Cinco productos-servicio concretos con los que se puede entrar al sector hoy.</p>
+    <div class="cards cols-2">
+      <div class="card">
+        <div class="icon">&#128172;</div>
+        <h3>Asistente virtual institucional</h3>
+        <p>Chatbot entrenado con el reglamento, programas, calendarios y procesos de la institución. Responde preguntas de alumnos 24/7, reduce carga de secretaría académica.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128683;</div>
+        <h3>Predicción de deserción</h3>
+        <p>Modelo que identifica alumnos en riesgo de abandono usando datos académicos, asistencia y comportamiento. Permite intervención temprana por parte de tutores.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128196;</div>
+        <h3>Automatización de documentos</h3>
+        <p>Generación automática de certificados, informes, actas y comunicaciones. Eliminación de procesos manuales repetitivos en secretaría y registro académico.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128202;</div>
+        <h3>Dashboard ejecutivo académico</h3>
+        <p>Plataforma de visualización de datos para directivos: matrículas, rendimiento, deserción, ingresos. Con análisis narrativo automático generado por AI.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128218;</div>
+        <h3>Apoyo docente con AI</h3>
+        <p>Herramienta que ayuda a docentes a generar rúbricas, dar retroalimentación a trabajos escritos y crear material de estudio personalizado por alumno.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128279;</div>
+        <h3>Integración de sistemas existentes</h3>
+        <p>Muchas instituciones tienen sistemas legacy desconectados. Desarrollamos capas de integración que conectan datos entre plataformas y habilitan automatizaciones.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELO DE NEGOCIO -->
+  <section id="modelo">
+    <div class="section-label">Modelo de negocio</div>
+    <h2>Cómo se estructura el trabajo</h2>
+    <p class="subtitle">Proyectos acotados con entregables claros. Sin contratos abiertos ni promesas vagas.</p>
+    <div class="cards cols-3">
+      <div class="card">
+        <div class="icon">&#128269;</div>
+        <h3>Diagnóstico inicial</h3>
+        <p>Sesiones de levantamiento con el cliente para entender el problema, los datos disponibles y las integraciones necesarias. Resultado: propuesta técnica y económica.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128736;</div>
+        <h3>Desarrollo por sprints</h3>
+        <p>Construcción iterativa con entregas parciales. El cliente ve avance real desde el primer mes. Se ajusta según feedback antes del cierre.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128296;</div>
+        <h3>Soporte y evolución</h3>
+        <p>Opción de contrato de soporte mensual post-entrega. Permite iterar sobre el producto y genera ingreso recurrente para AbuMonte.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN DE ENTRADA -->
+  <section id="plan">
+    <div class="section-label">Plan de entrada</div>
+    <h2>Primeros 3 meses</h2>
+    <p class="subtitle">Un camino concreto desde hoy hasta el primer contrato firmado.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Jun 2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h3>Preparación y primeros contactos</h3>
+          <ul>
+            <li>Definir propuesta de valor y materiales comerciales (esta presentación + one-pager)</li>
+            <li>Oscar activa su red en universidades e institutos</li>
+            <li>Identificar 5 instituciones objetivo y agendar reuniones exploratorias</li>
+            <li>Rafael prepara demos de soluciones (chatbot, dashboard) para mostrar en reuniones</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Jul 2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h3>Reuniones y levantamiento</h3>
+          <ul>
+            <li>Realizar reuniones con al menos 3 instituciones</li>
+            <li>Identificar el dolor principal de cada una</li>
+            <li>Elaborar propuesta técnica y económica para las más interesadas</li>
+            <li>Definir precio y formato del primer proyecto piloto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Ago 2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <h3>Primer contrato y ejecución</h3>
+          <ul>
+            <li>Cerrar al menos un proyecto con un cliente ancla</li>
+            <li>Iniciar desarrollo del primer sprint</li>
+            <li>Documentar el proceso para replicarlo en otros clientes</li>
+            <li>Evaluar expansión hacia sector legal u otros sectores secundarios</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <div class="section-label">El equipo</div>
+    <h2>Quiénes somos</h2>
+    <p class="subtitle">Una sociedad complementaria: red comercial y capacidad técnica avanzada.</p>
+    <div class="team">
+      <div class="team-card">
+        <div class="avatar">OA</div>
+        <div class="team-info">
+          <h3>Oscar Abulias</h3>
+          <div class="role">Socio Comercial</div>
+          <p>Red de contactos activa en educación superior en Chile. Responsable del desarrollo de negocios, relación con clientes y cierre comercial.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="avatar">RM</div>
+        <div class="team-info">
+          <h3>Rafael Montero</h3>
+          <div class="role">Socio Técnico</div>
+          <p>Especialista en desarrollo de software e inteligencia artificial. Lidera el diseño, arquitectura y ejecución de todos los proyectos técnicos.</p>
+        </div>
+      </div>
+    </div>
+    <div class="highlight">
+      <h3>Ventaja competitiva del equipo</h3>
+      <p>La combinación de acceso comercial directo al sector educación y capacidad técnica real en AI permite acortar drásticamente el ciclo de venta y entregar soluciones concretas desde el primer proyecto, sin depender de terceros ni subcontratistas.</p>
+    </div>
+  </section>
+
+  <!-- CLIENTES POTENCIALES -->
+  <section id="clientes">
+    <div class="section-label">Clientes potenciales</div>
+    <h2>Instituciones objetivo — primera ola</h2>
+    <p class="subtitle">Universidades e institutos en Chile con perfil adecuado para iniciar conversaciones comerciales.</p>
+    <div class="cards cols-2">
+
+      <div class="card">
+        <div class="icon">&#127979;</div>
+        <h3>Universidad Santo Tomás</h3>
+        <p><strong>Tipo:</strong> Universidad privada · múltiples sedes<br/>
+        <strong>Tamaño:</strong> ~30.000 alumnos, presencia nacional<br/>
+        <strong>Dolor probable:</strong> Coordinación entre sedes, atención al alumno descentralizada, gestión de deserción<br/>
+        <strong>Oportunidad:</strong> Asistente virtual institucional + predicción de deserción</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">&#127979;</div>
+        <h3>AIEP — Instituto Profesional</h3>
+        <p><strong>Tipo:</strong> Instituto profesional privado · red nacional<br/>
+        <strong>Tamaño:</strong> ~80.000 alumnos, líder en formación técnica<br/>
+        <strong>Dolor probable:</strong> Alto volumen de trámites académicos, deserción elevada en primer año<br/>
+        <strong>Oportunidad:</strong> Automatización de documentos + modelo predictivo de abandono</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">&#127979;</div>
+        <h3>Universidad Central de Chile</h3>
+        <p><strong>Tipo:</strong> Universidad privada mediana<br/>
+        <strong>Tamaño:</strong> ~15.000 alumnos<br/>
+        <strong>Dolor probable:</strong> Datos académicos fragmentados, poca visibilidad ejecutiva<br/>
+        <strong>Oportunidad:</strong> Dashboard ejecutivo académico + integración de sistemas</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">&#127979;</div>
+        <h3>Instituto DUOC UC</h3>
+        <p><strong>Tipo:</strong> Instituto profesional con respaldo UC<br/>
+        <strong>Tamaño:</strong> ~90.000 alumnos, múltiples sedes<br/>
+        <strong>Dolor probable:</strong> Escalabilidad de atención, modernización docente<br/>
+        <strong>Oportunidad:</strong> Apoyo docente con AI + asistente virtual por sede</p>
+      </div>
+
+    </div>
+    <div class="highlight">
+      <h3>Estrategia de entrada recomendada</h3>
+      <p>Priorizar instituciones medianas (Santo Tomás, Universidad Central) donde el ciclo de decisión es más corto que en instituciones masivas. Una vez conseguido el primer caso de éxito documentado, usarlo como palanca para entrar a AIEP o DUOC UC con mayor credibilidad.</p>
+    </div>
+  </section>
+
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>AbuMonte</strong> · Propuesta Comercial 2026 · Chile<br />
+  Oscar Abulias &amp; Rafael Montero
+</footer>
+
+<script>
+  const PRIMARY = '#1a2744';
+  const ACCENT  = '#2e6be6';
+  const MUTED   = '#6b7a99';
+
+  // ── 1. Adopción global ───────────────────────────────────────────
+  new Chart(document.getElementById('chartAdopcion'), {
+    type: 'line',
+    data: {
+      labels: ['2019','2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030'],
+      datasets: [{
+        label: '% empresas con AI activa',
+        data: [10, 14, 20, 27, 35, 45, 55, 63, 71, 78, 84, 89],
+        borderColor: ACCENT,
+        backgroundColor: 'rgba(46,107,230,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        pointBackgroundColor: ACCENT,
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y}%` } }
+      },
+      scales: {
+        y: {
+          min: 0, max: 100,
+          ticks: { callback: v => v + '%', color: MUTED, font: { size: 11 } },
+          grid: { color: '#eef2fb' }
+        },
+        x: { ticks: { color: MUTED, font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  // ── 2. Inversión global ──────────────────────────────────────────
+  new Chart(document.getElementById('chartInversion'), {
+    type: 'bar',
+    data: {
+      labels: ['2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030'],
+      datasets: [{
+        label: 'USD billones',
+        data: [50, 70, 92, 142, 196, 270, 370, 500, 660, 840, 1050],
+        backgroundColor: 'rgba(46,107,230,0.75)',
+        borderRadius: 6,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` USD ${ctx.parsed.y}B` } }
+      },
+      scales: {
+        y: {
+          ticks: { callback: v => '$' + v + 'B', color: MUTED, font: { size: 11 } },
+          grid: { color: '#eef2fb' }
+        },
+        x: { ticks: { color: MUTED, font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  // ── 3. Disrupción por sector ─────────────────────────────────────
+  const sectores = [
+    'Legal',
+    'Educación',
+    'Salud',
+    'Logística',
+    'Finanzas',
+    'Construcción',
+    'Retail',
+    'Manufactura'
+  ];
+  const data2026 = [38, 32, 28, 35, 50, 18, 42, 30];
+  const data2028 = [62, 58, 52, 60, 72, 38, 65, 52];
+  const data2030 = [85, 80, 75, 82, 90, 60, 85, 74];
+
+  new Chart(document.getElementById('chartSectores'), {
+    type: 'bar',
+    data: {
+      labels: sectores,
+      datasets: [
+        {
+          label: '2026',
+          data: data2026,
+          backgroundColor: 'rgba(46,107,230,0.35)',
+          borderRadius: 4,
+          borderSkipped: false
+        },
+        {
+          label: '2028',
+          data: data2028,
+          backgroundColor: 'rgba(46,107,230,0.65)',
+          borderRadius: 4,
+          borderSkipped: false
+        },
+        {
+          label: '2030',
+          data: data2030,
+          backgroundColor: 'rgba(26,39,68,0.85)',
+          borderRadius: 4,
+          borderSkipped: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { color: MUTED, font: { size: 12 }, boxWidth: 14, padding: 16 }
+        },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}/100` } }
+      },
+      scales: {
+        y: {
+          min: 0, max: 100,
+          ticks: { callback: v => v, color: MUTED, font: { size: 11 } },
+          grid: { color: '#eef2fb' },
+          title: { display: true, text: 'Índice de disrupción (0–100)', color: MUTED, font: { size: 11 } }
+        },
+        x: { ticks: { color: MUTED, font: { size: 12 } }, grid: { display: false } }
+      }
+    }
+  });
+</script>
+</body>
+</html>
